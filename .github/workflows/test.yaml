@@ -43,6 +43,7 @@ jobs:
         flavor: [upstream]
     uses: defenseunicorns/uds-common/.github/workflows/callable-test.yaml@807de6f4efca9f51ee5e8d3e466d5f089c9eaab8 # v1.34.1
     with:
+      udsCliVersion: "0.42.0"
       timeout: 30
       options: --set BASE_REPO="ghcr.io/uds-packages"
       runsOn: appstore-4-core-amd64
