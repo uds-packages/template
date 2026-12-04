@@ -11,7 +11,8 @@ The canonical guide for turning this scaffolding into a working package is [Crea
 
 After working through that guide, finish the template-specific cleanup below.
 
-The [dev/test bundle](./bundle/bundle.uds.hcl) uses Next mode. Use UDS CLI v0.42.0 or newer because the scaffold uses Zarf v1beta1 and enables Next through `NEXT_MODE=true`.
+The [dev/test bundle](./bundle/bundle.uds.hcl).
+Use UDS CLI v0.42.0 or newer. The tasks enable Next through `NEXT_MODE=true`.
 
 ## Template cleanup checklist
 
@@ -26,7 +27,6 @@ These items are specific to this template repo and aren't covered in the canonic
 - [ ] Remove the `ci-setup` task from [`tasks.yaml`](./tasks.yaml). It exists only so this template's own CI can validate the scaffolding using podinfo. To remove:
   - Delete the block between the two `#### Template CI: Remove ... ####` comment markers, including the markers.
   - Delete the `- task: ci-setup` call under `test-install`.
-- [ ] Keep the `actions` task include in `tasks.yaml` while the shared lint workflow is enabled because it calls `actions:setup-environment` before linting. If your package uses custom tasks without that include, switch the lint workflow to the package’s own pinned `uds zarf dev lint` command so it can validate the generated package independently.
 - [ ] `mv README-template.md README.md` and customize for your package.
 - [ ] Update `CODEOWNERS` following the guidance in `CODEOWNERS-template.md`, then `rm CODEOWNERS-template.md`.
 - [ ] If your application has a UI, rename `tests/template-application-name.test.ts` to `tests/<app-name>.test.ts` and customize it for your app. If your application has no UI, delete `tests/template-application-name.test.ts`, `tests/auth.setup.ts`, and the `ui` task in [`tasks/test.yaml`](./tasks/test.yaml).
