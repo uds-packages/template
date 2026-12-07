@@ -81,7 +81,6 @@ tasks:
           # Patch zarf.yaml, set podinfo image
           ./zarf tools yq -i "(.components[] | select(.only.flavor == \"upstream\")).images = [\"${APP_IMAGE}\"]" zarf.yaml
           ./zarf tools yq -i 'del(.components[] | select(.only.flavor == "unicorn"))' zarf.yaml
-          ./zarf tools yq -i 'del(.components[] | select(.only.flavor == "registry1"))' zarf.yaml
           ./zarf tools yq -i '.variables = [{"name": "DOMAIN", "default": "uds.dev"}]' zarf.yaml
 
           # Patch uds-package.yaml: add SSO + Authservice (podinfo has no native OIDC), allow-all network policy

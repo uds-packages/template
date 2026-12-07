@@ -10,7 +10,7 @@ This package expects to be deployed on top of [UDS Core](https://github.com/defe
 
 ## Flavors
 
-This package ships an `upstream` flavor by default. Add `registry1` or `unicorn` flavors as needed — see [`zarf.yaml`](./zarf.yaml).
+This package ships an `upstream` flavor by default. Add a `unicorn` flavor as needed — see [`zarf.yaml`](./zarf.yaml).
 
 ## Configuration
 
