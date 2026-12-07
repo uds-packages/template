@@ -35,17 +35,6 @@
         "helm",
         "git-tags"
       ]
-    },
-    {
-      "groupName": "#TEMPLATE_APPLICATION_DISPLAY_NAME# Package Dependencies",
-      "labels": [
-        "package-deps"
-      ],
-      "commitMessageTopic": "package-deps",
-      "matchPackageNames": [
-        "https://repo1.dso.mil/path/to/application.git"
-      ],
-      "allowedVersions": "/^8.+-bb.+/"
     }
   ]
 }
